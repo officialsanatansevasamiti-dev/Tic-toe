@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — DG Tic Tac Toe Royale</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="../">&larr; Back to Legal Hub</a>
+    <header>
+      <div class="brand">Ð₲ Developers</div>
+      <h1>Privacy Policy</h1>
+      <p class="muted">Effective date: December 27, 2026</p>
+    </header>
+
+    <div class="card">
+      <p><strong>DG Tic Tac Toe Royale</strong> (package <code>games.tictactoe.dg</code>, developed by <strong>Ð₲ Developers</strong>) respects your privacy. This policy explains what data the app collects, why it is collected, how it is protected, and how you can delete it.</p>
+
+      <h2>1. Information We Collect</h2>
+      <ul>
+        <li><strong>Account Information:</strong> When you sign in with Google, we store your Firebase User ID, email address (isolated in a private user document readable only by you), display name, and optional profile photo URL.</li>
+        <li><strong>Gaming Profile &amp; Stats:</strong> Public username, player code, match totals, wins, losses, draws, win streak, VIP Rewards points, level, achievements, online status, and profile visibility preference (<code>public</code> or <code>private</code>).</li>
+        <li><strong>Local Avatar Selection:</strong> When you pick a profile photo via Android's Photo Picker, the app stores only a device-local URI preference and never requests broad storage permissions.</li>
+        <li><strong>Gameplay &amp; Social Data:</strong> Online room state, move history, friend requests, friendships, blocked player lists, moderation reports, notifications, invite alerts, and in-match chat messages.</li>
+        <li><strong>Themes, AI Prompts &amp; AI Alerts:</strong> Custom themes you save or share, natural-language prompts sent securely through Firebase AI Logic (Gemini) with Firebase App Check attestation, and non-repeating AI notification messages/artwork generated on-demand and cached locally on your device.</li>
+        <li><strong>Advertising Data (Google AdMob):</strong> The app integrates Google Mobile Ads (AdMob) to display labeled banner, native, interstitial (capped at natural breaks outside private friend rooms), and optional rewarded ads. AdMob may process your device's advertising ID, IP address, app interaction signals, and basic diagnostic data according to Google's Privacy Policy.</li>
+        <li><strong>Partner App Bonus Check:</strong> If you claim the optional partner game bonus, the app performs a narrow on-device package visibility check exclusively for <code>sankes.games.dg</code>. No list of your other installed apps is collected, read, or uploaded.</li>
+      </ul>
+
+      <h2>2. How We Use Information</h2>
+      <ul>
+        <li>Authenticate your account and protect your saved cloud data across devices.</li>
+        <li>Operate online-only multiplayer matchmaking, private friend rooms, rematches, and chat.</li>
+        <li>Compute recent match history, achievements, leaderboards, VIP Rewards, and friend lists.</li>
+        <li>Generate structured, validated theme configurations from your prompts via Gemini.</li>
+        <li>Deliver optional notifications (if permitted on Android 13+) for live friend invites, friends entering matches, leaderboard rank drops, and polite AI-crafted play reminders (up to 5 per day, quiet from 10:00 PM to 8:00 AM).</li>
+        <li>Serve and measure advertising via Google AdMob (with private friend rooms kept free of timed interstitial ads).</li>
+        <li>Investigate abuse reports and enforce Community Guidelines.</li>
+      </ul>
+
+      <h2>3. Data Isolation &amp; Security</h2>
+      <p>Private account records (such as your email address and preferences) are stored separately from public gaming profiles and locked strictly to your user ID using Cloud Firestore security rules. Real-time match chat is readable and writable only by authenticated participants of that match room. AI outputs are validated and sanitized before rendering. Smart AI notification artwork is stored only inside private app storage (<code>filesDir</code>) and capped automatically.</p>
+
+      <h2>4. Third-Party Services</h2>
+      <p>We do not sell your personal information. The app relies on the following Google services:</p>
+      <ul>
+        <li><strong>Google Firebase:</strong> Authentication, Cloud Firestore, App Check, and Firebase AI Logic (Gemini).</li>
+        <li><strong>Google AdMob:</strong> Banner, native, interstitial, and rewarded advertising.</li>
+      </ul>
+
+      <h2>5. Optional Permissions</h2>
+      <ul>
+        <li><strong>Internet / Network State:</strong> Required because DG Tic Tac Toe Royale is an online-only gaming platform.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>, Android 13+):</strong> Strictly optional. Used only for friend invites, friend live activity, rank-drop alerts, and polite AI reminders. You can turn alerts off anytime in <strong>Profile &rarr; Smart AI Alerts</strong> or Android system settings.</li>
+      </ul>
+
+      <h2>6. Your Rights &amp; Account Deletion</h2>
+      <p>You may set your profile visibility to private, block other players, disable smart alerts, or permanently delete your account and associated data directly inside the app using the <strong>Delete Account</strong> button at the top of the <strong>Profile</strong> tab (or in the Account Deletion section below it). See our <a href="../delete-account/">Account Deletion page</a> for full details.</p>
+
+      <h2>7. Google Play Data Safety Summary</h2>
+      <ul>
+        <li><strong>Personal Info:</strong> Email address, name, and user ID (collected for account management and gameplay; encrypted in transit).</li>
+        <li><strong>App Activity:</strong> Gameplay history, achievements, themes, and in-match chat (collected for app functionality and safety).</li>
+        <li><strong>Device or Other IDs:</strong> Advertising ID &amp; diagnostics (collected/shared via Google AdMob for advertising, analytics, and fraud prevention).</li>
+        <li><strong>Deletion:</strong> Full in-app and web-assisted account deletion is available.</li>
+      </ul>
+
+      <h2>8. Children's Privacy</h2>
+      <p>The app is intended for general audiences and does not knowingly collect personal information from children under 13 without verifiable parental consent.</p>
+    </div>
+
+    <footer>&copy; 2026 Ð₲ Developers • DG Tic Tac Toe Royale (<code>games.tictactoe.dg</code>)</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Deletion — DG Tic Tac Toe Royale</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="container">
+    <a class="back-link" href="../">&larr; Back to Legal Hub</a>
+    <header>
+      <div class="brand">Ð₲ Developers</div>
+      <h1>Account &amp; Data Deletion</h1>
+      <p class="muted">Google Play Data Safety &amp; Deletion Instructions</p>
+    </header>
+
+    <div class="card">
+      <h2>How to Delete Your Account In-App</h2>
+      <ol>
+        <li>Open <strong>DG Tic Tac Toe Royale</strong> (<code>games.tictactoe.dg</code>) and sign in with your Google account.</li>
+        <li>Tap the <strong>Profile</strong> tab in the bottom navigation bar (or navigation rail on tablets).</li>
+        <li>Tap the red <strong>Delete Account</strong> button at the top of the Profile screen (or scroll to the <strong>Account Deletion</strong> section and tap <strong>Delete Account Permanently</strong>).</li>
+        <li>Optionally enter a brief reason and confirm deletion.</li>
+        <li>Complete the Google re-authentication prompt required to verify ownership of your account.</li>
+      </ol>
+
+      <h2>What Gets Deleted Immediately</h2>
+      <ul>
+        <li>Private account settings document (<code>/users/{uid}</code>), including stored email address.</li>
+        <li>Public gaming profile, VIP Rewards, achievements source stats, and leaderboard stats (<code>/profiles/{uid}</code>).</li>
+        <li>Saved personal themes (<code>/themes</code>) and your published community themes (<code>/shared_themes</code>).</li>
+        <li>Match history records (<code>/matches</code>).</li>
+        <li>Friend requests, friendships, blocked user list, and notifications.</li>
+        <li>Your Firebase Authentication account.</li>
+      </ul>
+
+      <h2>Device-Local Data</h2>
+      <p>Uninstalling the app or clearing app storage removes local preferences, cached notification history, and any locally saved AI notification artwork generated inside <code>filesDir/ai_notif_images</code>.</p>
+
+      <h2>What May Be Retained Briefly</h2>
+      <p>A minimal deletion audit record (<code>/account_deletion_requests/{uid}</code>) recording the deletion status and timestamp may remain until backend cleanup, along with anonymized moderation reports required for platform safety and legal compliance.</p>
+
+      <h2>Need Help Without Access to the App?</h2>
+      <p>If you cannot sign in to delete your account inside the app, contact Ð₲ Developers via our <a href="../contact/">Contact page</a> using the email associated with your account and we will assist with deletion verification.</p>
+    </div>
+
+    <footer>&copy; 2026 Ð₲ Developers • DG Tic Tac Toe Royale (<code>games.tictactoe.dg</code>)</footer>
+  </main>
+</body>
+</html>

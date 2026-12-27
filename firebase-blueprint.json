@@ -1,0 +1,304 @@
+{
+  "entities": {
+    "UserPrivate": {
+      "title": "UserPrivate",
+      "description": "Owner-only private account settings and PII isolated from public gaming profiles.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "email": { "type": "string", "description": "Private email address from auth provider." },
+        "appearanceMode": { "type": "string", "enum": ["DARK", "LIGHT"] },
+        "soundEnabled": { "type": "boolean" },
+        "hapticsEnabled": { "type": "boolean" },
+        "muteChatByDefault": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "profileVisibility": { "type": "string", "enum": ["public", "private"] },
+        "activeThemeId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp set via FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "appearanceMode", "soundEnabled", "profileVisibility", "createdAt", "updatedAt"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Public gaming profile without PII (no email/phone). Visible on leaderboards and friend search when profileVisibility is public.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "username": { "type": "string" },
+        "usernameLower": { "type": "string" },
+        "playerCode": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "totalMatches": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "losses": { "type": "integer" },
+        "draws": { "type": "integer" },
+        "winStreak": { "type": "integer" },
+        "points": { "type": "integer" },
+        "level": { "type": "integer" },
+        "favoriteThemeId": { "type": "string" },
+        "profileVisibility": { "type": "string", "enum": ["public", "private"] },
+        "statusState": { "type": "string", "enum": ["online", "playing", "offline"] },
+        "lastActiveAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["ownerId", "username", "usernameLower", "playerCode", "totalMatches", "wins", "losses", "draws", "winStreak", "points", "level", "profileVisibility", "statusState", "createdAt", "updatedAt"]
+    },
+    "FriendRequest": {
+      "title": "FriendRequest",
+      "description": "Friend request between two authenticated users.",
+      "type": "object",
+      "properties": {
+        "fromUid": { "type": "string" },
+        "toUid": { "type": "string" },
+        "fromUsername": { "type": "string" },
+        "toUsername": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fromUid", "toUid", "fromUsername", "toUsername", "memberUids", "status", "createdAt", "updatedAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Accepted bidirectional friendship document keyed by sorted uidA_uidB.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "userA": { "type": "string" },
+        "userB": { "type": "string" },
+        "nameA": { "type": "string" },
+        "nameB": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "userA", "userB", "nameA", "nameB", "createdAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "User-scoped blocked player record.",
+      "type": "object",
+      "properties": {
+        "blockedUid": { "type": "string" },
+        "blockedUsername": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["blockedUid", "blockedUsername", "createdAt"]
+    },
+    "GameRoom": {
+      "title": "GameRoom",
+      "description": "Real-time multiplayer Tic Tac Toe game room supporting Classic 3x3, Advanced 4x4, and Ultimate 9x9.",
+      "type": "object",
+      "properties": {
+        "roomCode": { "type": "string" },
+        "mode": { "type": "string", "enum": ["CLASSIC_3X3", "ADVANCED_4X4", "ULTIMATE"] },
+        "hostUid": { "type": "string" },
+        "guestUid": { "type": "string" },
+        "hostName": { "type": "string" },
+        "guestName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "visibility": { "type": "string", "enum": ["public", "private"] },
+        "status": { "type": "string", "enum": ["waiting", "playing", "finished", "abandoned"] },
+        "board": { "type": "array" },
+        "macroBoard": { "type": "array" },
+        "activeSubBoard": { "type": "integer" },
+        "turn": { "type": "string", "enum": ["X", "O"] },
+        "winner": { "type": "string", "enum": ["X", "O", "DRAW", ""] },
+        "winningLine": { "type": "array" },
+        "moveCount": { "type": "integer" },
+        "lastMoveBy": { "type": "string" },
+        "rematchBy": { "type": "array" },
+        "lastActiveAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomCode", "mode", "hostUid", "hostName", "memberUids", "visibility", "status", "board", "turn", "winner", "winningLine", "moveCount", "createdAt", "updatedAt"]
+    },
+    "GameMove": {
+      "title": "GameMove",
+      "description": "Sequential move record inside a multiplayer room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "playerUid": { "type": "string" },
+        "symbol": { "type": "string", "enum": ["X", "O"] },
+        "cellIndex": { "type": "integer" },
+        "moveNumber": { "type": "integer" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "playerUid", "symbol", "cellIndex", "moveNumber", "memberUids", "createdAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time in-match chat message restricted to room participants.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["text", "quick", "emoji"] },
+        "deliveryStatus": { "type": "string", "enum": ["sent", "delivered"] },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderUid", "senderName", "text", "messageType", "deliveryStatus", "memberUids", "createdAt"]
+    },
+    "ModerationReport": {
+      "title": "ModerationReport",
+      "description": "Player abuse or chat moderation report.",
+      "type": "object",
+      "properties": {
+        "reporterUid": { "type": "string" },
+        "reportedUid": { "type": "string" },
+        "roomId": { "type": "string" },
+        "reason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterUid", "reportedUid", "reason", "createdAt"]
+    },
+    "MatchRecord": {
+      "title": "MatchRecord",
+      "description": "Recorded match history item scoped to a player.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "opponentName": { "type": "string" },
+        "opponentUid": { "type": "string" },
+        "mode": { "type": "string", "enum": ["CLASSIC_3X3", "ADVANCED_4X4", "ULTIMATE"] },
+        "playType": { "type": "string", "enum": ["COMPUTER", "LOCAL", "ONLINE"] },
+        "difficulty": { "type": "string" },
+        "result": { "type": "string", "enum": ["WIN", "LOSS", "DRAW"] },
+        "playerSymbol": { "type": "string", "enum": ["X", "O"] },
+        "movesCount": { "type": "integer" },
+        "pointsDelta": { "type": "integer" },
+        "roomId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "opponentName", "mode", "playType", "result", "playerSymbol", "movesCount", "pointsDelta", "createdAt"]
+    },
+    "SavedTheme": {
+      "title": "SavedTheme",
+      "description": "User-saved custom or Gemini-generated game theme configuration.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "prompt": { "type": "string" },
+        "source": { "type": "string", "enum": ["builtin", "gemini", "custom", "community"] },
+        "config": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "description", "source", "config", "createdAt", "updatedAt"]
+    },
+    "SharedTheme": {
+      "title": "SharedTheme",
+      "description": "Community-shared theme visible to authenticated players.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "shareCode": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "likesCount": { "type": "integer" },
+        "config": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "name", "description", "shareCode", "visibility", "likesCount", "config", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification item scoped to a recipient user.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string" },
+        "senderName": { "type": "string" },
+        "type": { "type": "string", "enum": ["FRIEND_REQUEST", "GAME_INVITE", "MATCH_RESULT", "REMATCH", "ACCOUNT"] },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "roomId": { "type": "string" },
+        "roomCode": { "type": "string" },
+        "readFlag": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderUid", "senderName", "type", "title", "body", "readFlag", "createdAt"]
+    },
+    "DeletionRequest": {
+      "title": "DeletionRequest",
+      "description": "Submitted account deletion request audit entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["requested", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPrivate" },
+      "description": "Owner-only private user preferences and PII."
+    },
+    "/profiles/{userId}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Public gaming profiles for leaderboard and friend search."
+    },
+    "/friend_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/FriendRequest" },
+      "description": "Friend requests scoped to memberUids."
+    },
+    "/friends/{friendshipId}": {
+      "schema": { "$ref": "#/entities/Friendship" },
+      "description": "Accepted friendships scoped to memberUids."
+    },
+    "/blocked_users/{userId}/list/{blockedUid}": {
+      "schema": { "$ref": "#/entities/BlockedUser" },
+      "description": "Owner-only blocked players list."
+    },
+    "/game_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/GameRoom" },
+      "description": "Real-time multiplayer game rooms."
+    },
+    "/game_rooms/{roomId}/moves/{moveId}": {
+      "schema": { "$ref": "#/entities/GameMove" },
+      "description": "Sequential move log per room."
+    },
+    "/chat_messages/{roomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Participant-only in-game match chat."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ModerationReport" },
+      "description": "Safety/moderation reports submitted by users."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/MatchRecord" },
+      "description": "User match history records."
+    },
+    "/themes/{themeId}": {
+      "schema": { "$ref": "#/entities/SavedTheme" },
+      "description": "User-saved custom and Gemini-generated themes."
+    },
+    "/shared_themes/{themeId}": {
+      "schema": { "$ref": "#/entities/SharedTheme" },
+      "description": "Community theme gallery."
+    },
+    "/notifications/{userId}/items/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User-scoped notifications."
+    },
+    "/account_deletion_requests/{userId}": {
+      "schema": { "$ref": "#/entities/DeletionRequest" },
+      "description": "Account deletion requests."
+    }
+  }
+}

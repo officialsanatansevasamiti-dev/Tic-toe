@@ -1,0 +1,6 @@
+{
+  "name": "DG Tic Tac Toe Royale",
+  "description": "AI-powered Tic Tac Toe gaming platform with Gemini AI Theme Studio, real-time online multiplayer, friends, live match chat, and leaderboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
